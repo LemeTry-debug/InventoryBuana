@@ -3,6 +3,18 @@ plugins {
     alias(libs.plugins.google.gms.google.services)
 }
 
+import java.util.Properties
+
+val secretsProperties = Properties()
+val secretsFile = rootProject.file("secrets.properties")
+if (secretsFile.exists()) {
+    secretsFile.inputStream().use { secretsProperties.load(it) }
+}
+val superUserEmails = secretsProperties.getProperty(
+    "SUPER_USER_EMAILS",
+    "superuser@example.com,direktur@example.com",
+)
+
 android {
     namespace = "com.thelight.inventorybuanaapp"
     
@@ -17,6 +29,11 @@ android {
         versionName = "1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField(
+            "String",
+            "SUPER_USER_EMAILS",
+            "\"${superUserEmails.replace("\"", "\\\"")}\"",
+        )
     }
 
     buildTypes {

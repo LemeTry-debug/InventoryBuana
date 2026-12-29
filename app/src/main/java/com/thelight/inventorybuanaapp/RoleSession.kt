@@ -42,7 +42,11 @@ object RoleSession {
 
     private fun validateRoleInFirestore(email: String, role: AppRole): Task<Void?> {
         val tcs = TaskCompletionSource<Void?>()
-        val superUserEmails = setOf("firsteta15@gmail.com", "direktur@buana.com", "geovivamayfirsteta@gmail.com")
+        val superUserEmails = BuildConfig.SUPER_USER_EMAILS
+            .split(",")
+            .map { it.trim().lowercase(Locale.ROOT) }
+            .filter { it.isNotEmpty() }
+            .toSet()
         val cleanEmail = email.lowercase(Locale.ROOT)
 
         if (cleanEmail in superUserEmails) {

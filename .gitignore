@@ -25,6 +25,7 @@ local.properties
 *.env
 credentials*.json
 service-account*.json
+secrets.properties
 *.pem
 *.key
 *.p12
