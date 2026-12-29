@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Warna putih cerah (glowing) saat dipilih -->
+    <item android:color="@color/white" android:state_checked="true" />
+    <!-- Warna abu-abu redup saat tidak dipilih -->
+    <item android:color="@color/text_gray" />
+</selector>

@@ -1,0 +1,3 @@
+-keepattributes Signature
+-keep class com.thelight.inventorybuanaapp.InventoryItem { *; }
+-keep class com.thelight.inventorybuanaapp.HistoryItem { *; }
